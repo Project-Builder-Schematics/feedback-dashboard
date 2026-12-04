@@ -47,11 +47,11 @@ export function Dashboard({ tabs, results }) {
             <dl className="figures">
               <div>
                 <dt>Open</dt>
-                <dd>{counts[type].open}</dd>
+                <dd>{loading ? "…" : counts[type].open}</dd>
               </div>
               <div>
                 <dt>Closed</dt>
-                <dd>{counts[type].closed}</dd>
+                <dd>{loading ? "…" : counts[type].closed}</dd>
               </div>
             </dl>
           </article>
