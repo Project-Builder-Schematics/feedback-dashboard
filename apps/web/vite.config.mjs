@@ -9,7 +9,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: fileURLToPath(new URL("./index.html", import.meta.url)),
-        consent: fileURLToPath(new URL("./oauth/consent/index.html", import.meta.url)),
+        admin: fileURLToPath(new URL("./admin/index.html", import.meta.url)),
       },
     },
   },
@@ -18,10 +18,6 @@ export default defineConfig({
   },
   server: {
     host: "0.0.0.0",
-    allowedHosts: ["terminal.local"],
-    warmup: {
-      clientFiles: ["./src/main.jsx"],
-    },
   },
   plugins: [react()],
 });
