@@ -11,10 +11,26 @@ Issues are public. Do not include secrets or private code.
 
 ## Dashboard
 
-- Public: <https://project-builder-schematics.github.io/project-builder-feedback/> lists issues from this repository ("Public") and from `project-builder-sdk` ("SDK"). No sign-in.
+- Public: <https://project-builder-schematics.github.io/project-builder-feedback/> shows the dashboard for this repository ("Public") and `project-builder-sdk` ("SDK"). No sign-in.
 - Admin: <https://project-builder-schematics.github.io/project-builder-feedback/admin/> adds `project-builder-cli` ("CLI") and `project-builder-engine` ("Engine"), which are private. Read-only.
 
-Both pages read the GitHub REST API from the browser and filter by issue type (Bug, Improvement, Proposal) and by open or closed state. Unauthenticated requests share GitHub's rate limit per IP; the page shows a message when it is reached.
+Both pages read the GitHub REST API from the browser. Unauthenticated requests share GitHub's rate limit per IP. Each panel fails on its own and shows its message while the others keep rendering.
+
+The page has four parts:
+
+1. Summary cards with the open and closed count of Bugs, Improvements and Proposals, for a repository selector that includes "All".
+2. Totals by type and repository, drawn as CSS bars.
+3. A Recharts line chart of issues opened and closed per week over the last 12 weeks, filterable by type.
+4. A downloads panel, then the issue list below it, filterable by type and by open or closed state.
+
+### Downloads
+
+| Figure | Source |
+| --- | --- |
+| CLI through Homebrew | Sum of `download_count` over every asset of every release of `Project-Builder-Schematics/homebrew-tap` (GitHub releases API, paginated), plus the latest five releases. |
+| SDK on npm | `api.npmjs.org/downloads/point/last-month/@pbuilder/sdk` for the total and `.../range/last-month/@pbuilder/sdk` for the daily bars. |
+
+These are download counts. They include upgrades and CI runs and are not unique users; counting users would need telemetry in the CLI. The admin page sends its GitHub token with the Homebrew request to raise the rate limit; the public page sends none.
 
 ### Admin access
 

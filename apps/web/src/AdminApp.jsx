@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { IssueBoard } from "./IssueBoard.jsx";
+import { FeedbackBoard } from "./FeedbackBoard.jsx";
 import { PRIVATE_TABS, PUBLIC_TABS } from "./github.js";
 import { getSupabaseClient } from "./supabase.js";
 
@@ -50,7 +50,7 @@ export function AdminApp() {
         {token && <button onClick={signOut}>Sign out</button>}
       </header>
       {token ? (
-        <IssueBoard tabs={TABS} token={token} onUnauthorized={clearToken} />
+        <FeedbackBoard tabs={TABS} token={token} onUnauthorized={clearToken} />
       ) : !ready ? (
         <p className="muted">Loading…</p>
       ) : supabase ? (

@@ -1,5 +1,5 @@
 import React from "react";
-import { IssueBoard } from "./IssueBoard.jsx";
+import { FeedbackBoard } from "./FeedbackBoard.jsx";
 import { PUBLIC_TABS } from "./github.js";
 
 export function PublicApp() {
@@ -8,13 +8,13 @@ export function PublicApp() {
       <header className="header">
         <h1>Project Builder feedback</h1>
         <p className="muted">
-          Open reports from the community.{" "}
+          Bugs, improvements and proposals reported by the community.{" "}
           <a href="https://github.com/Project-Builder-Schematics/project-builder-feedback/issues/new/choose">Report an issue</a>
           {" · "}
           <a href="admin/">Admin</a>
         </p>
       </header>
-      <IssueBoard tabs={PUBLIC_TABS} />
+      <FeedbackBoard tabs={PUBLIC_TABS} />
     </main>
   );
 }

@@ -1,42 +1,20 @@
-import React, { useEffect, useState } from "react";
-import { fetchIssues, ISSUE_TYPES } from "./github.js";
+import React, { useState } from "react";
+import { ISSUE_TYPES } from "./github.js";
+import { MESSAGES } from "./messages.js";
 
-const MESSAGES = {
-  "rate-limit": "GitHub rate limit reached or access refused. Try again in a few minutes.",
-  network: "Network error while contacting GitHub. Check your connection and retry.",
-  "not-found": "This account does not have access to this repository.",
-};
-
-export function IssueBoard({ tabs, token, onUnauthorized }) {
+export function IssueBoard({ tabs, results }) {
   const [active, setActive] = useState(tabs[0].id);
-  const [results, setResults] = useState({});
   const [type, setType] = useState("All");
   const [state, setState] = useState("open");
   const tab = tabs.find((item) => item.id === active) ?? tabs[0];
   const result = results[tab.id];
-
-  useEffect(() => {
-    if (results[tab.id]) return;
-    let cancelled = false;
-    fetchIssues(tab.repo, token).then(
-      (issues) => !cancelled && setResults((prev) => ({ ...prev, [tab.id]: { issues } })),
-      (error) => {
-        if (cancelled) return;
-        if (error.kind === "unauthorized") onUnauthorized?.();
-        else setResults((prev) => ({ ...prev, [tab.id]: { error: error.kind } }));
-      },
-    );
-    return () => {
-      cancelled = true;
-    };
-  }, [tab.id, tab.repo, token, results, onUnauthorized]);
 
   const inState = (result?.issues ?? []).filter((item) => item.state === state);
   const visible = type === "All" ? inState : inState.filter((item) => item.type === type);
   const count = (name) => (name === "All" ? inState.length : inState.filter((item) => item.type === name).length);
 
   return (
-    <section>
+    <section aria-label="Issue list">
       <div className="tabs" role="tablist">
         {tabs.map((item) => (
           <button key={item.id} role="tab" aria-selected={item.id === tab.id} onClick={() => setActive(item.id)}>
