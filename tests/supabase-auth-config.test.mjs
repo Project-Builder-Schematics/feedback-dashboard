@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const PAGES_ADMIN = "https://project-builder-schematics.github.io/project-builder-feedback/admin/";
+const PAGES_ADMIN = "https://dashboard.pbuilder.dev/admin/";
 
 test("allows the admin page as the GitHub sign-in redirect", async () => {
   const config = await readFile(new URL("../supabase/config.toml", import.meta.url), "utf8");
@@ -10,10 +10,10 @@ test("allows the admin page as the GitHub sign-in redirect", async () => {
     await readFile(new URL("../supabase/auth-production.json", import.meta.url), "utf8"),
   );
 
-  assert.match(config, /site_url\s*=\s*"https:\/\/project-builder-schematics\.github\.io"/);
+  assert.match(config, /site_url\s*=\s*"https:\/\/dashboard\.pbuilder\.dev"/);
   assert.ok(config.includes(`"${PAGES_ADMIN}"`));
   assert.ok(config.includes('"http://localhost:5173/admin/"'));
-  assert.equal(production.site_url, "https://project-builder-schematics.github.io");
+  assert.equal(production.site_url, "https://dashboard.pbuilder.dev");
   assert.equal(production.uri_allow_list, PAGES_ADMIN);
   assert.doesNotMatch(JSON.stringify(production), /localhost|127\.0\.0\.1/);
 });

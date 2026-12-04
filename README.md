@@ -11,8 +11,8 @@ Issues are public. Do not include secrets or private code.
 
 ## Dashboard
 
-- Public: <https://project-builder-schematics.github.io/project-builder-feedback/> shows the dashboard for this repository ("Public") and `project-builder-sdk` ("SDK"). No sign-in.
-- Admin: <https://project-builder-schematics.github.io/project-builder-feedback/admin/> adds `project-builder-cli` ("CLI") and `project-builder-engine` ("Engine"), which are private. Read-only.
+- Public: <https://dashboard.pbuilder.dev/> shows the dashboard for this repository ("Public") and `project-builder-sdk` ("SDK"). No sign-in.
+- Admin: <https://dashboard.pbuilder.dev/admin/> adds `project-builder-cli` ("CLI") and `project-builder-engine` ("Engine"), which are private. Read-only.
 
 Both pages read the GitHub REST API from the browser. Unauthenticated requests share GitHub's rate limit per IP. Each panel fails on its own and shows its message while the others keep rendering.
 
