@@ -1,6 +1,6 @@
 {
-  "site_url": "https://project-builder-schematics.github.io",
-  "uri_allow_list": "https://project-builder-schematics.github.io/project-builder-feedback/admin/",
+  "site_url": "https://dashboard.pbuilder.dev",
+  "uri_allow_list": "https://dashboard.pbuilder.dev/admin/",
   "hook_custom_access_token_enabled": false,
   "mailer_autoconfirm": false,
   "mailer_otp_length": 8,
