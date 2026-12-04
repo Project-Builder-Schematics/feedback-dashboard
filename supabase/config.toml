@@ -4,7 +4,3 @@ additional_redirect_urls = [
   "https://project-builder-schematics.github.io/project-builder-feedback/admin/",
   "http://localhost:5173/admin/",
 ]
-
-[auth.hook.custom_access_token]
-enabled = true
-uri = "pg-functions://postgres/public/project_builder_access_token_hook"
