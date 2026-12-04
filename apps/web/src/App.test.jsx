@@ -57,7 +57,7 @@ afterEach(() => {
 describe("public page", () => {
   it("lists issues from the feedback and SDK repos and excludes pull requests", async () => {
     const fetchMock = mockGitHub({
-      "feedback-dashboard": [issue(1, "Generator hangs", { type: "Bug" }), issue(2, "A pull request", { pull: true })],
+      "project-builder-feedback": [issue(1, "Generator hangs", { type: "Bug" }), issue(2, "A pull request", { pull: true })],
       "project-builder-sdk": [issue(3, "SDK typings")],
     });
     render(<PublicApp />);
@@ -77,7 +77,7 @@ describe("public page", () => {
 
   it("filters by type and state and shows counts", async () => {
     mockGitHub({
-      "feedback-dashboard": [
+      "project-builder-feedback": [
         issue(1, "Open bug", { type: "Bug" }),
         issue(2, "Open idea", { type: "Improvement" }),
         issue(3, "Closed bug", { type: "Bug", state: "closed" }),
@@ -104,7 +104,7 @@ describe("public page", () => {
   });
 
   it("shows a message when GitHub rate-limits the request", async () => {
-    mockGitHub({ "feedback-dashboard": { status: 403 }, "project-builder-sdk": [] });
+    mockGitHub({ "project-builder-feedback": { status: 403 }, "project-builder-sdk": [] });
     render(<PublicApp />);
     expect((await screen.findByRole("alert")).textContent).toMatch(/rate limit/i);
   });
@@ -133,7 +133,7 @@ describe("admin page", () => {
   it("stores the provider token from the session and sends it to GitHub", async () => {
     mockSupabase({ provider_token: "gho_session" });
     const fetchMock = mockGitHub({
-      "feedback-dashboard": [issue(1, "Public one")],
+      "project-builder-feedback": [issue(1, "Public one")],
       "project-builder-sdk": [],
       "project-builder-cli": [issue(7, "CLI crash", { type: "Bug" })],
       "project-builder-engine": [],
@@ -150,7 +150,7 @@ describe("admin page", () => {
   it("clears the token and asks to sign in again on 401", async () => {
     localStorage.setItem(TOKEN_KEY, "expired");
     mockSupabase(null);
-    mockGitHub({ "feedback-dashboard": { status: 401 } });
+    mockGitHub({ "project-builder-feedback": { status: 401 } });
     render(<AdminApp />);
 
     expect(await screen.findByRole("button", { name: "Sign in with GitHub" })).toBeTruthy();
@@ -161,7 +161,7 @@ describe("admin page", () => {
     localStorage.setItem(TOKEN_KEY, "tok");
     mockSupabase(null);
     mockGitHub({
-      "feedback-dashboard": [],
+      "project-builder-feedback": [],
       "project-builder-sdk": [],
       "project-builder-cli": { status: 404 },
     });
@@ -174,7 +174,7 @@ describe("admin page", () => {
   it("signs out of GitHub token and Supabase session", async () => {
     localStorage.setItem(TOKEN_KEY, "tok");
     const auth = mockSupabase(null);
-    mockGitHub({ "feedback-dashboard": [], "project-builder-sdk": [] });
+    mockGitHub({ "project-builder-feedback": [], "project-builder-sdk": [] });
     render(<AdminApp />);
 
     await userEvent.click(await screen.findByRole("button", { name: "Sign out" }));

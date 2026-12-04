@@ -1,7 +1,7 @@
 [auth]
 site_url = "https://project-builder-schematics.github.io"
 additional_redirect_urls = [
-  "https://project-builder-schematics.github.io/feedback-dashboard/admin/",
+  "https://project-builder-schematics.github.io/project-builder-feedback/admin/",
   "http://localhost:5173/admin/",
 ]
 

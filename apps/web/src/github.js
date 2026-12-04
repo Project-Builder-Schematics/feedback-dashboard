@@ -3,7 +3,7 @@ const PAGE_SIZE = 100;
 const MAX_PAGES = 5;
 
 export const PUBLIC_TABS = [
-  { id: "public", label: "Public", repo: "feedback-dashboard" },
+  { id: "public", label: "Public", repo: "project-builder-feedback" },
   { id: "sdk", label: "SDK", repo: "project-builder-sdk" },
 ];
 export const PRIVATE_TABS = [

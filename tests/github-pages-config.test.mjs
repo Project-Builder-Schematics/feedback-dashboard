@@ -30,7 +30,7 @@ test("deploys the tested Vite client to GitHub Pages on relevant pushes to main"
   assert.match(workflow, /actions\/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b/);
   assert.match(workflow, /actions\/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e/);
   assert.match(workflow, /path:\s*apps\/web\/dist\/client/);
-  assert.match(workflow, /VITE_BASE_PATH:\s*\/feedback-dashboard\//);
+  assert.match(workflow, /VITE_BASE_PATH:\s*\/project-builder-feedback\//);
   assert.match(workflow, /VITE_SUPABASE_URL:\s*\$\{\{\s*vars\.SUPABASE_URL\s*\}\}/);
   assert.match(
     workflow,
@@ -58,11 +58,11 @@ test("keeps backend secrets out of the browser bundle configuration", async () =
 });
 
 test("uses the configured public base path", async () => {
-  process.env.VITE_BASE_PATH = "/feedback-dashboard/";
+  process.env.VITE_BASE_PATH = "/project-builder-feedback/";
   const { default: config } = await import(`../apps/web/vite.config.mjs?pages=${Date.now()}`);
   delete process.env.VITE_BASE_PATH;
 
-  assert.equal(config.base, "/feedback-dashboard/");
+  assert.equal(config.base, "/project-builder-feedback/");
 });
 
 test("publishes a real nested admin entry for GitHub Pages", async () => {
