@@ -28,6 +28,7 @@ function normalize(raw) {
     type: raw.type?.name ?? null,
     labels: raw.labels.map((label) => (typeof label === "string" ? label : label.name)),
     createdAt: raw.created_at,
+    closedAt: raw.closed_at ?? null,
     updatedAt: raw.updated_at,
   };
 }
