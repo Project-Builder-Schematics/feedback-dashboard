@@ -47,15 +47,14 @@ test("deploys the tested Vite client to GitHub Pages on relevant pushes to main"
 
 test("keeps backend secrets out of the browser bundle configuration", async () => {
   const manifest = await readFile(new URL("../apps/web/package.json", import.meta.url), "utf8");
-  const client = await readFile(new URL("../apps/web/src/creator-client.js", import.meta.url), "utf8");
+  const client = await readFile(new URL("../apps/web/src/supabase.js", import.meta.url), "utf8");
 
   assert.match(manifest, /@supabase\/supabase-js/);
   assert.match(client, /VITE_SUPABASE_URL/);
   assert.match(client, /VITE_SUPABASE_PUBLISHABLE_KEY/);
-  assert.doesNotMatch(client, /SECRET|SERVICE_ROLE|PB_FEEDBACK_TOKEN/);
+  assert.doesNotMatch(client, /SECRET|SERVICE_ROLE/);
   assert.match(client, /flowType:\s*"pkce"/);
   assert.match(client, /detectSessionInUrl:\s*true/);
-  assert.doesNotMatch(client, /localStorage.*BETA_INVITE|BETA_INVITE.*localStorage/);
 });
 
 test("uses the configured public base path", async () => {
@@ -66,18 +65,12 @@ test("uses the configured public base path", async () => {
   assert.equal(config.base, "/feedback-dashboard/");
 });
 
-test("publishes a real nested OAuth consent entry for GitHub Pages", async () => {
-  const { default: config } = await import(`../apps/web/vite.config.mjs?oauth=${Date.now()}`);
-  const consentHtml = await readFile(
-    new URL("../apps/web/oauth/consent/index.html", import.meta.url),
-    "utf8",
-  );
+test("publishes a real nested admin entry for GitHub Pages", async () => {
+  const { default: config } = await import(`../apps/web/vite.config.mjs?admin=${Date.now()}`);
+  const adminHtml = await readFile(new URL("../apps/web/admin/index.html", import.meta.url), "utf8");
 
   assert.match(config.build.rollupOptions.input.main, /apps\/web\/index\.html$/);
-  assert.match(
-    config.build.rollupOptions.input.consent,
-    /apps\/web\/oauth\/consent\/index\.html$/,
-  );
-  assert.match(consentHtml, /<div id="root"><\/div>/);
-  assert.match(consentHtml, /src="\/src\/main\.jsx"/);
+  assert.match(config.build.rollupOptions.input.admin, /apps\/web\/admin\/index\.html$/);
+  assert.match(adminHtml, /<div id="root"><\/div>/);
+  assert.match(adminHtml, /src="\/src\/admin-main\.jsx"/);
 });

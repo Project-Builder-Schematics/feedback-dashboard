@@ -1,0 +1,36 @@
+name: Improvement
+description: Something that already exists in Project Builder could work better.
+type: Improvement
+labels: ["triage"]
+body:
+  - type: markdown
+    attributes:
+      value: This repository is public. Remove private paths, code and names before you submit.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI (builder)
+        - SDK (@pbuilder/sdk)
+        - Documentation
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What you were trying to do and what got in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What you would like Project Builder to do instead.
+  - type: input
+    id: builder-version
+    attributes:
+      label: builder version
+      description: Output of `builder --version`.

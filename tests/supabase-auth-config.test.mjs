@@ -2,39 +2,36 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-test("keeps production Auth redirects and MCP OAuth configuration out of localhost", async () => {
+const PAGES_ADMIN = "https://project-builder-schematics.github.io/feedback-dashboard/admin/";
+
+test("allows the admin page as the GitHub sign-in redirect", async () => {
   const config = await readFile(new URL("../supabase/config.toml", import.meta.url), "utf8");
-  const productionConfig = JSON.parse(
+  const production = JSON.parse(
     await readFile(new URL("../supabase/auth-production.json", import.meta.url), "utf8"),
   );
 
-  assert.match(config, /\[auth\][\s\S]*site_url\s*=\s*"https:\/\/project-builder-schematics\.github\.io"/);
-  assert.match(config, /https:\/\/project-builder-schematics\.github\.io\/feedback-dashboard\//);
-  assert.match(config, /feedback-dashboard\/oauth\/consent/);
-  assert.doesNotMatch(config, /localhost|127\.0\.0\.1/);
-  assert.match(config, /\[auth\.oauth_server\][\s\S]*enabled\s*=\s*true/);
-  assert.match(config, /authorization_url_path\s*=\s*"\/feedback-dashboard\/oauth\/consent\/"/);
-  assert.match(config, /allow_dynamic_registration\s*=\s*true/);
-  assert.match(config, /\[auth\.hook\.custom_access_token\][\s\S]*enabled\s*=\s*true/);
-  assert.match(config, /pg-functions:\/\/postgres\/public\/project_builder_access_token_hook/);
-  assert.deepEqual(productionConfig, {
-    site_url: "https://project-builder-schematics.github.io",
-    uri_allow_list: [
-      "https://project-builder-schematics.github.io/feedback-dashboard/",
-      "https://project-builder-schematics.github.io/feedback-dashboard/?mode=apply",
-      "https://project-builder-schematics.github.io/feedback-dashboard/?mode=join",
-      "https://project-builder-schematics.github.io/feedback-dashboard/oauth/consent/**",
-    ].join(","),
-    hook_custom_access_token_enabled: true,
-    hook_custom_access_token_uri:
-      "pg-functions://postgres/public/project_builder_access_token_hook",
-    oauth_server_enabled: true,
-    oauth_server_allow_dynamic_registration: true,
-    oauth_server_authorization_path: "/feedback-dashboard/oauth/consent/",
-    mailer_autoconfirm: false,
-    mailer_otp_length: 8,
-    smtp_max_frequency: 60,
-    mfa_totp_enroll_enabled: true,
-    mfa_totp_verify_enabled: true,
-  });
+  assert.match(config, /site_url\s*=\s*"https:\/\/project-builder-schematics\.github\.io"/);
+  assert.ok(config.includes(`"${PAGES_ADMIN}"`));
+  assert.ok(config.includes('"http://localhost:5173/admin/"'));
+  assert.equal(production.site_url, "https://project-builder-schematics.github.io");
+  assert.equal(production.uri_allow_list, PAGES_ADMIN);
+  assert.doesNotMatch(JSON.stringify(production), /localhost|127\.0\.0\.1/);
+});
+
+test("no longer configures edge functions or the OAuth server", async () => {
+  const config = await readFile(new URL("../supabase/config.toml", import.meta.url), "utf8");
+  const production = await readFile(new URL("../supabase/auth-production.json", import.meta.url), "utf8");
+
+  assert.doesNotMatch(config, /\[functions\.|\[auth\.oauth_server\]/);
+  assert.doesNotMatch(production, /oauth_server/);
+});
+
+test("deploys only migrations and the Auth configuration to Supabase", async () => {
+  const workflow = await readFile(
+    new URL("../.github/workflows/deploy-supabase.yml", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(workflow, /--data @supabase\/auth-production\.json/);
+  assert.doesNotMatch(workflow, /supabase functions deploy/);
 });

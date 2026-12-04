@@ -1,0 +1,94 @@
+name: Bug report
+description: Something in Project Builder fails or behaves differently than documented.
+type: Bug
+labels: ["triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository is public. Remove private paths, code and names before you submit.
+        An agent with the pbuilder skill can fill this form for you: ask it to report the problem.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI (builder)
+        - SDK (@pbuilder/sdk)
+        - Documentation
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: One or two sentences on the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command you ran, with its flags.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error output
+      description: The full output, including the error code (for example `execute_sdk_root_invalid`).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. builder init
+        2. builder new schematic my-schematic
+        3. builder execute default:my-schematic --name=x
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: builder-version
+    attributes:
+      label: builder version
+      description: Output of `builder --version`.
+    validations:
+      required: true
+  - type: input
+    id: sdk-version
+    attributes:
+      label: SDK version
+      description: Version of `@pbuilder/sdk`, if the problem involves a schematic.
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: Name, version and architecture, for example `macOS 15.2 arm64` or `Ubuntu 24.04 x86_64`.
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime
+      description: Node and Bun versions, for example `node v25.9.0, bun 1.3.14`.
+  - type: input
+    id: schematic
+    attributes:
+      label: Schematic
+      description: The `collection:schematic` involved, if any.
+  - type: input
+    id: agent
+    attributes:
+      label: Agent
+      description: The coding agent that ran the command, if any, for example Claude Code or Codex.

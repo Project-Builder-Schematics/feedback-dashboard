@@ -10,15 +10,14 @@ test("declares npm workspaces for apps and packages at the repository root", asy
   assert.deepEqual(manifest.workspaces, ["apps/*", "packages/*"]);
 });
 
-test("hosts the existing site inside apps/web", async () => {
+test("hosts the public and admin pages inside apps/web", async () => {
   for (const path of [
     "apps/web/package.json",
     "apps/web/index.html",
-    "apps/web/src/App.jsx",
+    "apps/web/admin/index.html",
+    "apps/web/src/PublicApp.jsx",
+    "apps/web/src/AdminApp.jsx",
     "apps/web/vite.config.mjs",
-    "apps/web/tests/sites-worker.test.mjs",
-    "apps/web/worker/index.js",
-    "apps/web/.openai/hosting.json",
   ]) {
     await access(new URL(path, root));
   }
