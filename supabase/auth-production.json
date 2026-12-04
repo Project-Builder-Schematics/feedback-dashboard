@@ -1,8 +1,7 @@
 {
   "site_url": "https://project-builder-schematics.github.io",
-  "uri_allow_list": "https://project-builder-schematics.github.io/feedback-dashboard/admin/",
-  "hook_custom_access_token_enabled": true,
-  "hook_custom_access_token_uri": "pg-functions://postgres/public/project_builder_access_token_hook",
+  "uri_allow_list": "https://project-builder-schematics.github.io/project-builder-feedback/admin/",
+  "hook_custom_access_token_enabled": false,
   "mailer_autoconfirm": false,
   "mailer_otp_length": 8,
   "smtp_max_frequency": 60,

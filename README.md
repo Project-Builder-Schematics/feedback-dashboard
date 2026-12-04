@@ -11,8 +11,8 @@ Issues are public. Do not include secrets or private code.
 
 ## Dashboard
 
-- Public: <https://project-builder-schematics.github.io/feedback-dashboard/> lists issues from this repository ("Public") and from `project-builder-sdk` ("SDK"). No sign-in.
-- Admin: <https://project-builder-schematics.github.io/feedback-dashboard/admin/> adds `project-builder-cli` ("CLI") and `project-builder-engine` ("Engine"), which are private. Read-only.
+- Public: <https://project-builder-schematics.github.io/project-builder-feedback/> lists issues from this repository ("Public") and from `project-builder-sdk` ("SDK"). No sign-in.
+- Admin: <https://project-builder-schematics.github.io/project-builder-feedback/admin/> adds `project-builder-cli` ("CLI") and `project-builder-engine` ("Engine"), which are private. Read-only.
 
 Both pages read the GitHub REST API from the browser and filter by issue type (Bug, Improvement, Proposal) and by open or closed state. Unauthenticated requests share GitHub's rate limit per IP; the page shows a message when it is reached.
 
@@ -32,7 +32,7 @@ npm --workspace apps/web run dev          # http://localhost:5173/ and /admin/
 npm test
 ```
 
-Environment variables, all read at build time: `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (admin sign-in; the public page works without them) and `VITE_BASE_PATH` (`/feedback-dashboard/` on GitHub Pages).
+Environment variables, all read at build time: `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (admin sign-in; the public page works without them) and `VITE_BASE_PATH` (`/project-builder-feedback/` on GitHub Pages).
 
 `npm test` runs the repository structure and configuration checks (`tests/`) and the web tests (Vitest and Testing Library, `apps/web/src/App.test.jsx`).
 

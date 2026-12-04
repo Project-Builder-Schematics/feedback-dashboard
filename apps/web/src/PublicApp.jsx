@@ -9,7 +9,7 @@ export function PublicApp() {
         <h1>Project Builder feedback</h1>
         <p className="muted">
           Open reports from the community.{" "}
-          <a href="https://github.com/Project-Builder-Schematics/feedback-dashboard/issues/new/choose">Report an issue</a>
+          <a href="https://github.com/Project-Builder-Schematics/project-builder-feedback/issues/new/choose">Report an issue</a>
           {" · "}
           <a href="admin/">Admin</a>
         </p>
