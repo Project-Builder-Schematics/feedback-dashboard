@@ -1,6 +1,7 @@
 name: Improvement
-description: Something Project Builder could do better or does not do yet.
-labels: ["enhancement", "triage"]
+description: Something that already exists in Project Builder could work better.
+type: Improvement
+labels: ["triage"]
 body:
   - type: markdown
     attributes:

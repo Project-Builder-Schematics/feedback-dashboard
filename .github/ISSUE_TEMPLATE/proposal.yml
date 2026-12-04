@@ -1,0 +1,38 @@
+name: Proposal
+description: A new capability or design for Project Builder, to discuss before anyone builds it.
+type: Proposal
+labels: ["triage"]
+body:
+  - type: markdown
+    attributes:
+      value: This repository is public. Remove private paths, code and names before you submit.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI (builder)
+        - SDK (@pbuilder/sdk)
+        - Documentation
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What you need to do today and why the current tools do not cover it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What Project Builder would do, and how you would use it.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other ways you considered or use today.
